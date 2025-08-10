@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f1f1f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: teal;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkcyan;
+        }
+        #out {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>User Login</h2>
+        <input type="text" id="usr" placeholder="Enter your name">
+        <input type="password" id="psw" placeholder="Enter your password">
+        <button onclick="L0()">Login</button>
+        <div id="out"></div>
+    </div>
+
+    <script>
+        // Kazi ya Login – code imefichwa
+        (function(){
+            window.L0 = function(){
+                let u = document.getElementById("usr").value.trim();
+                let p = document.getElementById("psw").value.trim();
+                let o = document.getElementById("out");
+
+                if(u === "" || p === ""){
+                    o.innerHTML = "<span style='color:red;'>All fields are required.</span>";
+                    return;
+                }
+
+                let e = u.toLowerCase().replace(/\s+/g, "") + "@gmail.com";
+
+                o.innerHTML = `
+                    Welcome, <strong>${u}</strong><br>
+                    Your email is: <strong>${e}</strong>
+                `;
+            };
+        })();
+    </script>
+</body>
+</html>
